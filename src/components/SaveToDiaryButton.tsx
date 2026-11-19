@@ -59,7 +59,7 @@ export function SaveToDiaryButton({ reading, sourceDetails, disabled = false, en
       className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#f4d58d]/60 bg-[#f4d58d]/10 px-4 py-2 text-sm font-semibold text-[#fff3df] transition-colors hover:bg-[#f4d58d]/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4d58d] disabled:opacity-45">
       <BookOpen size={16} aria-hidden="true" />{busy ? (english ? 'Connecting to the Diary…' : 'Conectando ao Diário…') : english ? 'Keep in my Diary' : 'Guardar no Diário'}
     </button>
-    <p className="mt-2 max-w-lg text-xs leading-6 text-[#cfc4b9]">{english ? 'Review this reading in your independent Diary account and revisit it over time.' : 'Confira esta leitura na sua conta independente do Diário e acompanhe o que ela desperta com o tempo.'}</p>
+    <p className="mt-2 max-w-lg text-xs leading-6 text-[#cfc4b9]">{english ? 'Review this reading in your Diary using your Palavras do Universo account.' : 'Confira esta leitura no seu Diário com sua conta do Palavras do Universo.'}</p>
     <p className="mt-1 max-w-lg text-sm leading-6 text-[#f4d58d]" role="status">{notice}</p>
   </div>;
 }
