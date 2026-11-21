@@ -3336,6 +3336,11 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                   <BadgeCheck size={14} className="text-[#a7d7c5]" />
                   {t("Notificações ativas — clique para desativar")}
                 </button>
+              ) : push.state === "loading" ? (
+                <p className="mt-5 text-xs text-[#d8ccc0]" role="status">{t("Atualizando notificações…")}</p>
+              ) : null}
+              {push.error ? (
+                <p className="mt-3 text-xs leading-6 text-[#f4d58d]" role="status">{t("Não foi possível atualizar as notificações. Tente novamente.")}</p>
               ) : null}
 
               <VoucherCodeEntry />

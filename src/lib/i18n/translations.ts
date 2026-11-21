@@ -877,6 +877,8 @@ const en: Record<string, string> = {
   "O que representa:": "What it represents:",
   "Pergunta para levar:": "Question to carry:",
   "Receber mensagem diária por notificação": "Receive the daily message by notification",
+  "Atualizando notificações…": "Updating notifications…",
+  "Não foi possível atualizar as notificações. Tente novamente.": "Could not update notifications. Please try again.",
   "Notificações ativas — clique para desativar": "Notifications active — click to disable",
   "Tem um convite ou código?": "Have an invitation or code?",
   "Abra um caminho preparado para você.": "Open a path prepared for you.",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type PushState = "unsupported" | "default" | "granted" | "denied" | "loading";
 
@@ -15,6 +15,9 @@ function urlBase64ToUint8Array(base64String: string): ArrayBuffer {
 export function usePushNotifications() {
   const [state, setState] = useState<PushState>("default");
   const [subscription, setSubscription] = useState<PushSubscription | null>(null);
+
+  const [error, setError] = useState(false);
+  const busy = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -51,49 +54,71 @@ export function usePushNotifications() {
   }, []);
 
   async function subscribe(): Promise<boolean> {
-    if (!("serviceWorker" in navigator)) return false;
+    if (!("serviceWorker" in navigator) || busy.current) return false;
+    busy.current = true;
+    setError(false);
     setState("loading");
+    let created: PushSubscription | null = null;
 
     try {
       const keyRes = await fetch("/api/push/vapid-public-key");
       if (!keyRes.ok) {
-        setState("default");
-        return false;
+        throw new Error("Push configuration unavailable");
       }
       const { publicKey } = (await keyRes.json()) as { publicKey: string };
 
       const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.subscribe({
+      const existing = await reg.pushManager.getSubscription();
+      const sub = existing ?? await reg.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: urlBase64ToUint8Array(publicKey),
       });
 
-      await fetch("/api/push/subscribe", {
+      if (!existing) created = sub;
+      const response = await fetch("/api/push/subscribe", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ subscription: sub.toJSON() }),
       });
 
+      if (!response.ok) throw new Error("Push subscription could not be saved");
+
       setSubscription(sub);
       setState("granted");
       return true;
     } catch {
+      // Roll back only a subscription created by this attempt.
+      if (created) await created.unsubscribe().catch(() => false);
+      setError(true);
       setState(Notification.permission === "denied" ? "denied" : "default");
       return false;
+    } finally {
+      busy.current = false;
     }
   }
 
   async function unsubscribe(): Promise<void> {
-    if (!subscription) return;
-    await fetch("/api/push/subscribe", {
-      method: "DELETE",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ subscription: subscription.toJSON() }),
-    });
-    await subscription.unsubscribe();
-    setSubscription(null);
-    setState("default");
+    if (!subscription || busy.current) return;
+    busy.current = true;
+    setError(false);
+    setState("loading");
+    try {
+      const response = await fetch("/api/push/subscribe", {
+        method: "DELETE",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ subscription: subscription.toJSON() }),
+      });
+      if (!response.ok) throw new Error("Push subscription could not be removed");
+      await subscription.unsubscribe();
+      setSubscription(null);
+      setState("default");
+    } catch {
+      setError(true);
+      setState("granted");
+    } finally {
+      busy.current = false;
+    }
   }
 
-  return { state, subscribe, unsubscribe };
+  return { state, error, subscribe, unsubscribe };
 }
