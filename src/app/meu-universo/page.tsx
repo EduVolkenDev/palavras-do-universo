@@ -1167,20 +1167,8 @@ export default function MeuUniversoPage() {
       : "sua nova experiência";
 
   function openReadingProduct(productKey: string) {
-    const product = productCards.find((item) => item.productKey === productKey);
-    if (product?.href && productKey !== "carta_do_dia") {
-      const separator = product.href.includes("?") ? "&" : "?";
-      router.push(`${product.href}${separator}currency=${encodeURIComponent(
-        productCurrency
-      )}`);
-      return;
-    }
-
-    router.push(
-      product?.href ??
-      `/?product=${encodeURIComponent(productKey)}&currency=${encodeURIComponent(
-        productCurrency
-      )}`
+    router.push(productKey === "carta_do_dia" ? "/carta-do-dia" :
+      `/leitura?product=${encodeURIComponent(productKey)}&currency=${encodeURIComponent(productCurrency)}&lang=${locale}`
     );
   }
 

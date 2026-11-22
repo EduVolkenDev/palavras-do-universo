@@ -703,6 +703,10 @@ const fallbackDailyMessage: DailyMessage = {
 };
 
 const readingExperienceVisuals: Record<string, string> = {
+  clareza_urgente: PDU_ASSETS.spreads.urgentClarityMobile,
+  energia_da_semana: PDU_ASSETS.spreads.weekEnergyMobile,
+  sinais_do_amor: PDU_ASSETS.spreads.loveSignalsMobile,
+  mapa_do_momento: PDU_ASSETS.spreads.momentMapMobile,
   tirada_diamante: PDU_ASSETS.spreads.diamondMobile,
   passaro_voando: PDU_ASSETS.spreads.flyingBirdMobile,
   a_chave: PDU_ASSETS.spreads.keyMobile,

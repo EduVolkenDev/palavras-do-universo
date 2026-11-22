@@ -51,6 +51,12 @@ try {
       pricing.resolveProductCurrency({ country: "GB", locale: "pt-BR" }) === "GBP",
     "Country pricing must take precedence over locale when no manual currency is selected"
   );
+  for (const [key, label] of [["clareza_urgente", "Clareza Urgente"], ["energia_da_semana", "Energia da Semana"]]) {
+    const spread = spreads.getSpreadForProduct(key);
+    assert(spread.productKey === key && spread.shortLabel === label,
+      `${key} must preserve its selected identity instead of showing the three-card product`);
+    assert(spread.positions.length === 3, `${key} must preserve its three-position reading format`);
+  }
   const expectedMarketPrices = {
     caminho_3_cartas: { BRL: 1290, GBP: 600 },
     sinais_do_amor: { BRL: 1590, GBP: 700 },

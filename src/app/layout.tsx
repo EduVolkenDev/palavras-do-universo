@@ -3,6 +3,7 @@ import { cookies, headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import { I18nProvider } from "@/components/I18nProvider";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import ScrollToTop from "@/components/ScrollToTop";
 import LumeGuide from "@/components/LumeGuide";
 import SiteTelemetry from "@/components/SiteTelemetry";
 import PrivacyConsent from "@/components/PrivacyConsent";
@@ -77,6 +78,7 @@ export default async function RootLayout({
             <PrivacyConsent />
             {children}
             <LumeGuide />
+            <ScrollToTop />
           </ProductCurrencyProvider>
           <LanguageSwitcher />
         </I18nProvider>

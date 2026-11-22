@@ -13,6 +13,8 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { findEntitlementForProduct, type ProductEntitlementLike } from "@/lib/product/access";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -51,19 +53,21 @@ const spreadKinds: SpreadKind[] = [
 ];
 
 function productHref(productKey: string, currency: ProductCurrency) {
-  const product = productCards.find((item) => item.productKey === productKey);
   if (productKey === "carta_do_dia") return "/carta-do-dia";
-  if (product?.href) {
-    const separator = product.href.includes("?") ? "&" : "?";
-    return `${product.href}${separator}currency=${encodeURIComponent(currency)}`;
-  }
-  return `/?product=${encodeURIComponent(productKey)}&currency=${encodeURIComponent(
-    currency
-  )}#leitura`;
+  return `/leitura?product=${encodeURIComponent(productKey)}&currency=${encodeURIComponent(currency)}`;
 }
 
 export default function TiradasPage() {
   const { locale, t } = useI18n();
+  const [entitlements, setEntitlements] = useState<ProductEntitlementLike[]>([]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/entitlements", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => response.ok ? response.json() : null)
+      .then((data) => { if (Array.isArray(data?.entitlements)) setEntitlements(data.entitlements); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
   const { currency: productCurrency, setCurrency: setProductCurrency } =
     useProductCurrency(locale);
 
@@ -182,17 +186,18 @@ export default function TiradasPage() {
               );
               if (!product) return null;
 
+              const unlocked = Boolean(findEntitlementForProduct(entitlements, kind.productKey));
               const Icon = kind.icon;
               return (
                 <Link
                   key={kind.productKey}
-                  href={productHref(kind.productKey, productCurrency)}
+                  href={`${productHref(kind.productKey, productCurrency)}${kind.productKey === "carta_do_dia" ? "?" : "&"}lang=${locale}`}
                   className="pdu-tiradas-card group relative flex min-h-[34rem] flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[#15131d] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#f4d58d]/55 hover:bg-[#191621] sm:min-h-[38rem] sm:p-7 lg:p-8"
                 >
                   <div className="absolute -right-16 -top-16 h-60 w-60 rounded-full bg-[#f4d58d]/10 blur-3xl transition group-hover:bg-[#f4d58d]/18" />
                   <div className="relative z-10 flex items-start justify-between gap-4">
                     <span className="rounded-full border border-[#f4d58d]/24 bg-[#f4d58d]/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#f5d896]">
-                      {t(kind.layer)}
+                      {unlocked ? t("Liberado") : t(kind.layer)}
                     </span>
                     <span className="grid h-11 w-11 place-items-center rounded-full border border-[#f4d58d]/22 bg-black/24 text-[#f4d58d]">
                       <Icon size={18} strokeWidth={1.6} />
@@ -224,7 +229,9 @@ export default function TiradasPage() {
                         <strong className="block text-[#fff7e8]">
                           {t("Entrega")}
                         </strong>
-                        {getProductCardPrice(product, productCurrency) ? (
+                        {unlocked ? (
+                          <span className="text-xs font-semibold text-[#a7d7c5]">{t("Liberado")}</span>
+                        ) : getProductCardPrice(product, productCurrency) ? (
                           <span className="rounded-full bg-[#f4d58d]/12 px-3 py-1 text-xs font-semibold text-[#f5d896]">
                             {getProductCardPrice(product, productCurrency)}
                           </span>

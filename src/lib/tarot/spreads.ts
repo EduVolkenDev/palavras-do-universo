@@ -302,7 +302,15 @@ export function getSpreadTypeForProduct(productKey: string): SpreadType {
 }
 
 export function getSpreadForProduct(productKey: string) {
-  return SPREADS[getSpreadTypeForProduct(productKey)];
+  const spread = SPREADS[getSpreadTypeForProduct(productKey)];
+  if (productKey === "clareza_urgente") {
+    return { ...spread, label: "Clareza Urgente", shortLabel: "Clareza Urgente" };
+  }
+  if (productKey === "energia_da_semana") {
+    return { ...spread, productKey, slug: "energia-da-semana", label: "Energia da Semana", shortLabel: "Energia da Semana",
+      promise: "Um guia para atravessar os próximos dias com presença." };
+  }
+  return spread;
 }
 
 function pickIndex(max: number) {
