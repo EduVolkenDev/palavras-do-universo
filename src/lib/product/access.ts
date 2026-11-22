@@ -76,6 +76,7 @@ export function isCircleSubscriptionProduct(productKey: string) {
 }
 
 export const CIRCLE_INCLUDED_PRODUCTS = new Set([
+  "clareza_urgente",
   "caminho_3_cartas",
   "sinais_do_amor",
   "energia_da_semana",

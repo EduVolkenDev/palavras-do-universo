@@ -1316,7 +1316,7 @@ const en: Record<string, string> = {
   "Conhecer O Paradoxo": "Explore the Paradox",
   "Fazer Energia da Semana": "Open Weekly Energy",
   "Fazer Mapa do Momento": "Open Moment Map",
-  "11 leituras incluídas enquanto o plano estiver ativo": "11 readings included while your plan is active",
+  "12 leituras incluídas enquanto o plano estiver ativo": "12 readings included while your plan is active",
   "3 Cartas, Amor, ciclos semanais, mapas de momento e 7 tiradas especiais": "Three-card readings, Love, weekly cycles, moment maps, and 7 special spreads",
   "Cada tirada também mantém compra avulsa para quem não quer assinar": "Every spread also remains available as a one-time purchase if you prefer not to subscribe",
   "Mapa visual de O Diamante": "Visual map of the Diamond",

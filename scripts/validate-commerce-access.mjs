@@ -127,8 +127,8 @@ try {
     "Circle entitlement must unlock included products"
   );
   assert(
-    !access.entitlementUnlocksProduct("circulo_do_universo", "clareza_urgente"),
-    "Circle entitlement must not unlock products outside the Circle contract"
+    access.entitlementUnlocksProduct("circulo_do_universo", "clareza_urgente"),
+    "Circle entitlement must unlock Clareza Urgente"
   );
   assert(
     access.findEntitlementForProduct([circle], "o_espelho")?.id === "circle",
@@ -225,14 +225,14 @@ try {
     "Circle must include the natal map without one-time map purchases unlocking Circle access"
   );
   assert(
-    !circleCardKeys.has("clareza_urgente"),
-    "Clareza Urgente must remain a standalone reading outside the Circle"
+    circleCardKeys.has("clareza_urgente"),
+    "Clareza Urgente must be included in the Circle"
   );
   assert(
     catalog.pricingPlans
       .find((plan) => plan.productKey === access.CIRCLE_PRODUCT_KEY)
-      .features.some((feature) => feature.includes("11 leituras")),
-    "Circle pricing copy must state the complete 11-reading entitlement"
+      .features.some((feature) => feature.includes("12 leituras")),
+    "Circle pricing copy must state the complete 12-reading entitlement"
   );
   assert(
     !catalog.pricingPlans

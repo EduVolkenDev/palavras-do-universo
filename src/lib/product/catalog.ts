@@ -100,6 +100,7 @@ export const productCards: ProductCard[] = [
     cta: "Quero clareza agora",
     mode: "paid",
     ...priced("clareza_urgente"),
+    includedInCircle: true,
     href: "/clareza-urgente",
     bestFor: "Momentos de dúvida forte, conversa difícil ou decisão que não pode esperar.",
     notFor: "Risco físico imediato, emergência médica ou promessa sobre outra pessoa.",
@@ -295,7 +296,7 @@ export const pricingPlans: PricingPlan[] = [
     bestFor: "Transformar orientação em jornada pessoal, com memória e ritual.",
     features: [
       "Leitura do Círculo incluída",
-      "11 leituras incluídas enquanto o plano estiver ativo",
+      "12 leituras incluídas enquanto o plano estiver ativo",
       "3 Cartas, Amor, ciclos semanais, mapas de momento e 7 tiradas especiais",
       "Cada tirada também mantém compra avulsa para quem não quer assinar",
       "Clareza para amor, decisões e ciclos",
