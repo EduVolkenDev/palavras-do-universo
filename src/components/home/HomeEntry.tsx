@@ -39,6 +39,6 @@ export default function HomeEntry({ legacyIntent, navigationParams }: {
     )
   );
   return legacyIntent || legacyHash
-    ? <ReadingExperience readingOnly={readingOnly} />
+    ? <ReadingExperience key={JSON.stringify(navigationParams)} readingOnly={readingOnly} />
     : <HomePortal navigationParams={navigationParams} />;
 }

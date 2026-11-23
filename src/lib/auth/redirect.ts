@@ -69,3 +69,15 @@ export function buildLoginPath(
 export function buildLoginPathWithError(error: string, nextPath: string) {
   return buildLoginPath(nextPath, { error });
 }
+
+// A remembered session may skip ordinary sign-in, but never password recovery
+// or an explicit sign-out/error flow. Prevent next=/entrar redirect loops.
+export function getExistingSessionDestination(search: string) {
+  const params = new URLSearchParams(search);
+  if (["forgot", "reset-password"].includes(params.get("mode") ?? "") ||
+      params.has("error") || params.get("signed_out") === "1") return null;
+  const next = sanitizeAuthRedirect(params.get("next"));
+  const pathname = new URL(next, INTERNAL_REDIRECT_BASE).pathname;
+  return pathname === "/entrar" || pathname === "/auth/signout"
+    ? DEFAULT_AUTH_REDIRECT : next;
+}

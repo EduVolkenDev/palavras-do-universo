@@ -3225,7 +3225,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
               </Link>
             </div>
             <Link
-              href={buildLoginPath("/meu-universo")}
+              href="/meu-universo"
               onClick={() => setMobileMenuOpen(false)}
               className="pdu-mobile-menu__auth-cta"
               data-testid="mobile-account-entry"

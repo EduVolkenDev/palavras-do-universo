@@ -4,6 +4,7 @@ import { ArrowLeft, KeyRound, Loader2, Lock, Mail, UserPlus } from "lucide-react
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
+import ExistingSessionGate from "@/components/ExistingSessionGate";
 import { useI18n } from "@/components/I18nProvider";
 import { DEFAULT_AUTH_REDIRECT, buildAuthCallbackUrl, sanitizeAuthRedirect } from "@/lib/auth/redirect";
 import { usePasskeySupport } from "@/lib/auth/passkeys";
@@ -938,6 +939,7 @@ export default function EntrarPage() {
           : isEn ? "Sign in" : "Entrar";
 
   return (
+    <ExistingSessionGate>
     <main className="pdu-auth-page ritual-texture min-h-screen px-4 py-12 text-[#241b18]">
       <section className="mx-auto w-full max-w-md rounded-lg border border-[#dfccb0] bg-[#fffaf2] p-6 shadow-[0_24px_70px_rgba(66,48,31,0.16)] sm:p-8">
         <Link
@@ -1364,5 +1366,6 @@ export default function EntrarPage() {
       </section>
       <PduAssetStory {...PDU_ASSET_STORIES.auth} tone="light" />
     </main>
+    </ExistingSessionGate>
   );
 }

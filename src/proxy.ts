@@ -98,7 +98,7 @@ async function refreshSupabaseSession(request: NextRequest) {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookiesToSet) {
+      setAll(cookiesToSet, cacheHeaders) {
         cookiesToSet.forEach(({ name, value }) =>
           request.cookies.set(name, value)
         );
@@ -106,12 +106,15 @@ async function refreshSupabaseSession(request: NextRequest) {
         cookiesToSet.forEach(({ name, value, options }) =>
           response.cookies.set(name, value, options)
         );
+        Object.entries(cacheHeaders).forEach(([name, value]) =>
+          response.headers.set(name, value)
+        );
       },
     },
   });
 
   try {
-    await withAuthTimeout(supabase.auth.getUser());
+    await withAuthTimeout(supabase.auth.getClaims());
   } catch (caught) {
     if (process.env.PDU_AUTH_DEBUG === "1") {
       console.warn(

@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function ReadingPage() {
-  return <ReadingExperience readingOnly />;
+export default async function ReadingPage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  // Next reuses this route between products. Remount the reading state when
+  // its intent changes so a previous spread/result cannot replace the choice.
+  return <ReadingExperience key={JSON.stringify(params)} readingOnly />;
 }
