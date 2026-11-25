@@ -69,6 +69,20 @@ export default async function RootLayout({
 
   return (
     <html lang={initialLocale}>
+      <head>
+        <script id="pdu-google-tag-init" dangerouslySetInnerHTML={{ __html: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('consent', 'default', {
+            analytics_storage: 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
+          gtag('js', new Date());
+        ` }} />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KMJK64S3" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

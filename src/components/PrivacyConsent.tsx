@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useI18n } from "@/components/I18nProvider";
 import { consentSnapshot, diagnosticsAllowed, saveConsent, subscribeConsent } from "@/lib/client/privacy-consent";
@@ -13,6 +13,19 @@ export default function PrivacyConsent() {
   const [editing, setEditing] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const visible = editing || saved === "";
+
+  useEffect(() => {
+    if (saved === "loading") return;
+    const googleWindow = window as Window & {
+      gtag?: (...args: unknown[]) => void;
+    };
+    googleWindow.gtag?.("consent", "update", {
+      analytics_storage: diagnosticsAllowed() ? "granted" : "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+  }, [saved]);
 
   function choose(allow: boolean) {
     saveConsent(allow);

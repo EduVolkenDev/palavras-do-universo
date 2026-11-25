@@ -85,3 +85,44 @@ test("consent permits a real telemetry submission and revocation stops subsequen
   events.recordSiteEvent({ eventType: "test" });
   assert.equal(submissions, 1);
 });
+
+const layoutSource = await readFile(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
+const privacySource = await readFile(new URL("../src/components/PrivacyConsent.tsx", import.meta.url), "utf8");
+
+test("Google tag initializes consent before its one async loader", () => {
+  const inline = layoutSource.match(/id="pdu-google-tag-init"[\s\S]*?__html: `([\s\S]*?)`/)[1];
+  const context = { window: {}, Date };
+  context.window = context;
+  vm.runInNewContext(inline, context);
+  const commands = context.dataLayer.map(args => Array.from(args));
+  assert.equal(commands[0][0], "consent");
+  assert.equal(commands[0][1], "default");
+  for (const value of Object.values(commands[0][2])) assert.equal(value, "denied");
+  assert.equal(commands[1][0], "js");
+  assert.equal((layoutSource.match(/gtm\.js\?id=GTM-KMJK64S3/g) || []).length, 1);
+  assert.ok(layoutSource.indexOf('id="pdu-google-tag-init"') < layoutSource.indexOf('async src="https://www.googletagmanager.com'));
+});
+
+test("Google analytics follows acceptance and revocation without granting advertising", () => {
+  for (const allowed of [false, true, false]) {
+    const calls = [];
+    const code = ts.transpileModule(privacySource, { compilerOptions: {
+      module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX,
+    } }).outputText;
+    const exports = {};
+    vm.runInNewContext(code, { exports, window: { gtag: (...args) => calls.push(args) }, require(name) {
+      if (name === "react") return { useEffect: callback => callback(), useRef: () => ({ current: null }),
+        useState: () => [false, () => {}], useSyncExternalStore: () => "saved" };
+      if (name === "react/jsx-runtime") return { jsx: () => null, jsxs: () => null };
+      if (name.endsWith("I18nProvider")) return { useI18n: () => ({ locale: "pt-BR" }) };
+      if (name.endsWith("privacy-consent")) return { diagnosticsAllowed: () => allowed };
+      return { default: {} };
+    } });
+    exports.default();
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0][0], "consent");
+    assert.equal(calls[0][1], "update");
+    assert.equal(calls[0][2].analytics_storage, allowed ? "granted" : "denied");
+    for (const key of ["ad_storage", "ad_user_data", "ad_personalization"]) assert.equal(calls[0][2][key], "denied");
+  }
+});
