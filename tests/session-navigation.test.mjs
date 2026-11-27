@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { canonicalPageRedirect } from '../src/lib/seo/canonical-redirect.ts';
 import ts from 'typescript';
 import { getExistingSessionDestination } from '../src/lib/auth/redirect.ts';
 import { getSpreadForProduct } from '../src/lib/tarot/spreads.ts';
@@ -107,6 +108,7 @@ test('session refresh forwards renewed cookies and private cache headers to the 
       return { data: { claims: { sub: 'test-user' } }, error: null };
     } } }) },
     'next/server': { NextResponse: { next: makeResponse } },
+    './lib/seo/canonical-redirect': { canonicalPageRedirect },
   };
   const exports = {};
   vm.runInNewContext(proxyCode, { exports, require: name => modules[name], URL, setTimeout, clearTimeout,

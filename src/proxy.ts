@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
 
+import { canonicalPageRedirect } from "./lib/seo/canonical-redirect";
+
 const MAX_MUTATION_BODY_BYTES = 128 * 1024;
 const LARGE_MUTATION_BODY_BYTES = 600 * 1024;
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
@@ -128,6 +130,9 @@ async function refreshSupabaseSession(request: NextRequest) {
 }
 
 export async function proxy(request: NextRequest) {
+  const canonicalUrl = canonicalPageRedirect(request.url, request.method);
+  if (canonicalUrl) return NextResponse.redirect(canonicalUrl, 308);
+
   const isApiRequest = request.nextUrl.pathname.startsWith("/api/");
   const isWebhook = request.nextUrl.pathname === "/api/stripe/webhook";
 
