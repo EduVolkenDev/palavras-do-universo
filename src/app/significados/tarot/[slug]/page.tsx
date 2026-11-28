@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const card = getTarotCardPageData(slug);
-  if (!card) return {};
+  if (!card) return { robots: { index: false, follow: true } };
 
   return {
     title: `Significado de ${card.name} no Tarot | Palavras do Universo`,

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Página não encontrada | Palavras do Universo",
   description:
     "A rota não foi encontrada, mas você pode voltar ao Palavras do Universo e continuar sua leitura.",
+  robots: { index: false, follow: true },
 };
 
 const COPY = {

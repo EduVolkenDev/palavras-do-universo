@@ -147,7 +147,9 @@ export async function generateMetadata({
   const locale = normalizeLocale((await searchParams)?.lang);
   const spread = Object.values(SPREADS).find((item) => item.slug === slug);
 
-  if (!spread || !isPremiumSpreadType(spread.type)) return {};
+  if (!spread || !isPremiumSpreadType(spread.type)) {
+    return { robots: { index: false, follow: true } };
+  }
 
   const title = `${translateText(spread.label, locale)} | Palavras do Universo`;
   const description = translateText(spread.promise, locale);
