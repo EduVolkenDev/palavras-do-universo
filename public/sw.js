@@ -6,12 +6,7 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener("push", (event) => {
@@ -19,7 +14,10 @@ self.addEventListener("push", (event) => {
 
   let payload;
   try {
-    payload = event.data.json();
+    const parsed = event.data.json();
+    payload = parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? parsed
+      : { body: typeof parsed === "string" ? parsed : undefined };
   } catch {
     payload = { title: "Palavras do Universo", body: event.data.text() };
   }
@@ -38,12 +36,13 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  let url = "/";
+  const home = new URL("/", self.location.origin).href;
+  let url = home;
   try {
     const candidate = new URL(event.notification.data?.url ?? "/", self.location.origin);
-    url = candidate.origin === self.location.origin ? candidate.href : "/";
+    url = candidate.origin === self.location.origin ? candidate.href : home;
   } catch {
-    url = "/";
+    url = home;
   }
 
   event.waitUntil(
