@@ -102,7 +102,7 @@ export const productCards: ProductCard[] = [
     ...priced("clareza_urgente"),
     includedInCircle: true,
     href: "/clareza-urgente",
-    bestFor: "Momentos de dúvida forte, conversa difícil ou decisão que não pode esperar.",
+    bestFor: "Uma pausa de reflexão para organizar pensamentos antes de uma conversa ou decisão.",
     notFor: "Risco físico imediato, emergência médica ou promessa sobre outra pessoa.",
   },
   {
@@ -282,7 +282,7 @@ export const pricingPlans: PricingPlan[] = [
     features: [
       "Pagamento único",
       "Opções para amor e decisões",
-      "Clareza Urgente quando não pode esperar",
+      "Clareza Urgente para uma pausa de reflexão",
       "Resultado disponível no Meu Universo",
     ],
     cta: "Escolher minha leitura",

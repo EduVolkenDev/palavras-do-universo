@@ -57,8 +57,8 @@ export default function HomePortal({ navigationParams }: { navigationParams: Rec
     {
       title: text("Números de intenção", "Numbers of intention"),
       description: text(
-        "Vibre uma sequência de Grabovoi com intenção: frequência, geometria e uma pausa de três minutos.",
-        "Vibrate a Grabovoi sequence with intention: frequency, geometry, and a three-minute pause.",
+        "Explore uma sequência de Grabovoi como símbolo de intenção em uma pausa de três minutos.",
+        "Explore a Grabovoi sequence as a symbol of intention in a three-minute pause.",
       ),
       action: text("Abrir os números", "Open the numbers"),
       href: "/numeros",

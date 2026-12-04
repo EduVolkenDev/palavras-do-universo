@@ -5,7 +5,7 @@ const pt = {
   nav: { home: "Início", codes: "Códigos", practice: "Praticar", wisdom: "Sabedoria" },
   langLabel: "Idioma",
   footer:
-    "Prática de ressonância e intenção para reflexão. Não substitui acompanhamento médico, psicológico, jurídico ou financeiro.",
+    "Prática simbólica de atenção e intenção para reflexão. Não substitui acompanhamento médico, psicológico, jurídico ou financeiro.",
   meta: {
     home: "Números de intenção · Palavras do Universo",
     codes: "Códigos por intenção · Palavras do Universo",
@@ -15,25 +15,25 @@ const pt = {
   },
   home: {
     eyebrow: "Cada número, uma intenção",
-    lead: "Sequências de Grabovoi para sintonizar uma intenção com uma frequência numérica. Uma pausa curta, uma frase clara, e vibrar a sequência como quem abre um portal para o que ela representa — no mesmo tom do resto da casa.",
+    lead: "Sequências associadas à tradição de Grabovoi, usadas aqui como símbolos para uma pausa de reflexão. Escolha uma intenção, observe os números e reserve um momento para si, sem promessa de resultado.",
     seeCodes: "Ver códigos por intenção",
     begin: "Começar uma prática",
     today: "Código para hoje",
     choosing: "Escolhendo o código de hoje.",
     practiceThis: "Praticar com este",
     whatEyebrow: "O que são",
-    whatTitle: "Cada dígito carrega uma vibração",
+    whatTitle: "Cada sequência acompanha uma intenção",
     what: [
-      "Os códigos de Grabovoi não são só decoração: cada sequência é lida como uma assinatura vibracional — um padrão numérico que ressoa com um estado do ser. A ciência da onda e da ressonância mostra que frequências organizam matéria e percepção; aqui, o número funciona como chave para nomear e sustentar essa frequência com a mente e o corpo.",
-      "Vibrar a sequência — escrevendo, olhando, repetindo em voz baixa — é treinar o campo da intenção: como abrir um portal interno ligado ao que aquela combinação propõe (abundância, proteção, clareza…). Não é adivinhação; é direcionar atenção e energia no mesmo ritmo do código.",
-      "Esses padrões conversam com a geometria viva do universo — espirais de Fibonacci, harmonia entre círculos e proporções. Tudo, na natureza, tem função. Esta biblioteca reúne as sequências mais repetidas, cada uma com sua frase, para você não vibrar um número sem saber para onde ele aponta.",
+      "Nesta prática espiritual, as sequências recebem associações simbólicas com intenções. Não apresentamos evidência de que os números emitam uma frequência capaz de alterar matéria, saúde ou acontecimentos.",
+      "Escrever, observar ou repetir a sequência é uma forma de dedicar atenção à intenção escolhida. Vibração e portal são metáforas espirituais neste espaço; não descrevem um mecanismo físico demonstrado.",
+      "A geometria inspira a estética desta casa. Padrões matemáticos, incluindo Fibonacci, não comprovam efeitos das sequências de Grabovoi. A biblioteca associa cada código a uma frase para orientar a reflexão.",
     ],
     howEyebrow: "Como praticar",
     howTitle: "Quatro gestos, sem pressa",
     steps: [
       { n: "01", title: "Escrever", text: "Anote a sequência devagar. A mão (ou o teclado) segura a atenção melhor do que a pressa." },
       { n: "02", title: "Olhar", text: "Deixe os números na frente dos olhos enquanto a respiração fica mais lenta. Sinta a repetição visual como um pulso, não como pressa." },
-      { n: "03", title: "Vibrar", text: "Diga a sequência em voz baixa, ou só por dentro. A vibração da fala e do pensamento sintoniza o portal da intenção. Uma vez já conta. Três, se quiser ancorar." },
+      { n: "03", title: "Vibrar", text: "Diga a sequência em voz baixa, ou só por dentro. Use a repetição como um lembrete da intenção escolhida. Uma vez já conta. Três, se quiser ancorar." },
       { n: "04", title: "Combinar", text: "Junte com o Diário do Universo, com a carta do dia, ou com uma pergunta. O número vem depois da frase." },
     ],
     whereEyebrow: "Sugestões de uso",
@@ -45,9 +45,9 @@ const pt = {
       { title: "Com a Lume", text: "Primeiro a frase. O número escolhe-se depois, quando a intenção já tem nome." },
     ],
     clearEyebrow: "Transparência",
-    clearTitle: "Prática vibracional, responsabilidade humana",
+    clearTitle: "Prática simbólica, responsabilidade humana",
     clear:
-      "Os códigos trabalham ressonância e foco; não substituem cuidado médico, psicológico, jurídico ou financeiro. Se o assunto for saúde, dinheiro ou um vínculo ferido, use a sequência para sintonizar e agir — e mantenha consulta, conta e conversa no lugar deles. Cada um escolhe até onde leva a prática.",
+      "Esta é uma prática espiritual e contemplativa, sem eficácia científica demonstrada para mudar saúde, finanças ou relacionamentos. Não substitui cuidado médico, psicológico, jurídico ou financeiro. Decisões importantes pedem informação e apoio adequados, além da reflexão pessoal.",
     startTitle: "Escolha por onde começar",
     startLead: "A biblioteca está organizada por intenção. A prática guiada leva cerca de três minutos. A sabedoria explica o resto, sem peso.",
     readWisdom: "Ler uma sessão de sabedoria",
@@ -55,7 +55,7 @@ const pt = {
   library: {
     eyebrow: "Biblioteca",
     title: "Códigos por intenção",
-    lead: "Uma seleção curta das sequências mais repetidas. Cada uma traz a intenção e o campo vibracional que ela abre — para você não sintonizar um número sem saber o que ele convida.",
+    lead: "Uma seleção de sequências e suas associações simbólicas. Escolha pela intenção que deseja contemplar, sem expectativa de um efeito garantido.",
     search: "Buscar por palavra ou número",
     all: "Todos",
     saved: "Guardados",
@@ -77,7 +77,7 @@ const pt = {
     copy: "Copiar",
     note: "Nota de hoje",
     caveat:
-      "Prática de ressonância e intenção. Se tocar saúde, dinheiro ou um vínculo, combine a vibração do código com o cuidado concreto que o assunto pede.",
+      "Prática simbólica de reflexão, sem promessa de efeito sobre saúde, dinheiro ou relacionamentos. Procure o cuidado concreto que o assunto pede.",
   },
   practice: {
     eyebrow: "Prática de três minutos",
@@ -105,7 +105,7 @@ const pt = {
     saveClose: "Guardar e encerrar",
     close: "Encerrar sem nota",
     doneTitle: "A pausa ficou.",
-    doneLead: "A sequência continuou vibrando enquanto você segurou a intenção de",
+    doneLead: "Você dedicou uma pausa à intenção de",
     doneWhile: "enquanto você olhava.",
     another: "Escolher outro",
     backCode: "Voltar a este código",
@@ -117,10 +117,10 @@ const pt = {
     pieces: [
       {
         kicker: "Ensinamento",
-        title: "Número como frequência, não como enfeite",
+        title: "Número como símbolo para reflexão",
         body: [
-          "Física, acústica e biologia já mostram que padrões vibracionais alteram estruturas e estados — do som que organiza a areia às ondas que o corpo sente. Grabovoi propôs que certas sequências numéricas “restauram a norma” do que está desorganizado: ler o código é sintonizar essa norma com a intenção.",
-          "Na prática, vibrar a sequência concentra mente, respiração e vontade no mesmo ritmo. É menos superstição e mais portal interno: um canal aberto entre o que você nomeia e o que está disposto a mudar no seu campo de ação.",
+          "As sequências de Grabovoi pertencem a uma tradição espiritual. Suas alegações de restauração não são apresentadas aqui como fatos científicos. Fenômenos físicos de ondas e ressonância não demonstram que ler ou repetir esses números produza os efeitos atribuídos a eles.",
+          "Você pode usar a sequência como um ponto de atenção durante a pausa. O sentido da experiência é pessoal; ela não garante transformação nem substitui ações e cuidados concretos.",
         ],
       },
       {
@@ -135,8 +135,8 @@ const pt = {
         kicker: "Curiosidade",
         title: "Fibonacci, geometria e por que as listas divergem",
         body: [
-          "As proporções que aparecem em flores, galáxias e espirais de Fibonacci lembram que o universo reutiliza padrões com propósito. Os códigos de Grabovoi entram nessa mesma linguagem de forma e número — não à toa a geometria acompanha esta casa.",
-          "Grigori Grabovoi sistematizou milhares de sequências; com o tempo, tabelas diferentes circularam. Não há uma lista única “oficial”, mas há intenções que se repetem. Escolhemos as mais usadas e deixamos a frase explícita: a vibração trabalha com você e com seus atos — não substitui o livre-arbítrio de ninguém, nem consulta, contrato ou tratamento quando estes forem necessários.",
+          "A sequência de Fibonacci é um objeto matemático. Sua presença na linguagem visual desta casa não comprova uma ligação causal com códigos de Grabovoi nem efeitos sobre acontecimentos. A geometria é usada aqui como inspiração estética.",
+          "Diferentes listas de sequências atribuídas a Grabovoi circulam. Esta seleção editorial organiza associações por intenção; não certifica uma lista oficial nem a eficácia dos códigos. Nenhum número substitui consulta, contrato, tratamento ou a autonomia de outra pessoa.",
         ],
       },
     ],
@@ -152,7 +152,7 @@ const en: typeof pt = {
   nav: { home: "Home", codes: "Codes", practice: "Practice", wisdom: "Wisdom" },
   langLabel: "Language",
   footer:
-    "Resonance and intention for reflection. It does not replace medical, psychological, legal, or financial care.",
+    "A symbolic practice of attention and intention for reflection. It does not replace medical, psychological, legal, or financial care.",
   meta: {
     home: "Numbers of intention · Palavras do Universo",
     codes: "Codes by intention · Palavras do Universo",
@@ -162,25 +162,25 @@ const en: typeof pt = {
   },
   home: {
     eyebrow: "Each number, one intention",
-    lead: "Grabovoi sequences to align an intention with a numeric frequency. A short pause, a clear sentence, and vibrating the sequence as if opening a portal to what it stands for — in the same tone as the rest of the house.",
+    lead: "Sequences associated with the Grabovoi tradition, used here as symbols for a reflective pause. Choose an intention, observe the numbers and take a moment for yourself, without a promised outcome.",
     seeCodes: "See codes by intention",
     begin: "Begin a practice",
     today: "Code for today",
     choosing: "Choosing today’s code.",
     practiceThis: "Practice with this",
     whatEyebrow: "What they are",
-    whatTitle: "Each digit carries a vibration",
+    whatTitle: "Each sequence accompanies an intention",
     what: [
-      "Grabovoi codes are not mere decoration: each sequence is read as a vibrational signature — a numeric pattern that resonates with a state of being. Wave and resonance science shows that frequencies organize matter and perception; here, the number works as a key to name and sustain that frequency with mind and body.",
-      "To vibrate the sequence — writing, looking, repeating quietly — is to train the field of intention: like opening an inner portal linked to what that combination proposes (abundance, protection, clarity…). It is not fortune-telling; it is directing attention and energy in the same rhythm as the code.",
-      "These patterns speak to the living geometry of the universe — Fibonacci spirals, harmony between circles and proportion. Everything in nature has a function. This library gathers the most repeated sequences, each with its sentence, so you do not vibrate a number without knowing where it points.",
+      "In this spiritual practice, sequences receive symbolic associations with intentions. We present no evidence that these numbers emit a frequency capable of changing matter, health or events.",
+      "Writing, observing or repeating a sequence is a way to give attention to your chosen intention. Vibration and portal are spiritual metaphors here; they do not describe a demonstrated physical mechanism.",
+      "Geometry inspires the visual language of this space. Mathematical patterns, including Fibonacci, do not establish effects of Grabovoi sequences. Each code in this library accompanies a sentence for reflection.",
     ],
     howEyebrow: "How to practice",
     howTitle: "Four gestures, unhurried",
     steps: [
       { n: "01", title: "Write", text: "Note the sequence slowly. The hand (or the keyboard) holds attention better than haste." },
       { n: "02", title: "Look", text: "Leave the numbers in front of your eyes while the breath slows. Let the visual repetition feel like a pulse, not a rush." },
-      { n: "03", title: "Vibrate", text: "Say the sequence quietly, or only inwardly. The vibration of speech and thought tunes the portal of the intention. Once is enough. Three, if you want to anchor." },
+      { n: "03", title: "Vibrate", text: "Say the sequence quietly, or only inwardly. Use the repetition as a reminder of your chosen intention. Once is enough. Three, if you want to anchor." },
       { n: "04", title: "Combine", text: "Join it with the Diário do Universo, with the card of the day, or with a question. The number comes after the sentence." },
     ],
     whereEyebrow: "Ways to use it",
@@ -192,9 +192,9 @@ const en: typeof pt = {
       { title: "With Lume", text: "The sentence comes first. The number is chosen after the intention already has a name." },
     ],
     clearEyebrow: "Transparency",
-    clearTitle: "Vibrational practice, human responsibility",
+    clearTitle: "Symbolic practice, human responsibility",
     clear:
-      "Codes work with resonance and focus; they do not replace medical, psychological, legal, or financial care. If the subject is health, money, or a hurt bond, use the sequence to tune and act — and keep appointment, account, and conversation where they belong. Each person chooses how far to take the practice.",
+      "This is a spiritual and contemplative practice, without demonstrated scientific efficacy for changing health, finances or relationships. It does not replace medical, psychological, legal or financial care. Important decisions call for suitable information and support alongside personal reflection.",
     startTitle: "Choose where to begin",
     startLead: "The library is arranged by intention. The guided practice takes about three minutes. The wisdom explains the rest, without weight.",
     readWisdom: "Read a wisdom session",
@@ -202,7 +202,7 @@ const en: typeof pt = {
   library: {
     eyebrow: "Library",
     title: "Codes by intention",
-    lead: "A short selection of the most repeated sequences. Each one carries its intention and the vibrational field it opens — so you don’t tune a number without knowing what it invites.",
+    lead: "A selection of sequences and their symbolic associations. Choose an intention to contemplate, without expecting a guaranteed effect.",
     search: "Search by word or number",
     all: "All",
     saved: "Saved",
@@ -224,7 +224,7 @@ const en: typeof pt = {
     copy: "Copy",
     note: "Today’s note",
     caveat:
-      "A practice of resonance and intention. If it touches health, money, or a bond, combine the code’s vibration with the concrete care the subject asks for.",
+      "A symbolic reflection practice, without a promised effect on health, money or relationships. Seek the practical care the situation calls for.",
   },
   practice: {
     eyebrow: "A three-minute practice",
@@ -252,7 +252,7 @@ const en: typeof pt = {
     saveClose: "Save and close",
     close: "Close without a note",
     doneTitle: "The pause remains.",
-    doneLead: "The sequence kept vibrating while you held the intention of",
+    doneLead: "You took a pause with the intention of",
     doneWhile: "while you looked.",
     another: "Choose another",
     backCode: "Return to this code",
@@ -264,10 +264,10 @@ const en: typeof pt = {
     pieces: [
       {
         kicker: "Teaching",
-        title: "Number as frequency, not as ornament",
+        title: "Number as a symbol for reflection",
         body: [
-          "Physics, acoustics, and biology already show that vibrational patterns shift structures and states — from sound organizing sand to waves the body feels. Grabovoi proposed that certain numeric sequences “restore the norm” of what is disorganized: reading the code is tuning that norm with your intention.",
-          "In practice, vibrating the sequence concentrates mind, breath, and will in the same rhythm. It is less superstition and more inner portal: a channel between what you name and what you are willing to change in your field of action.",
+          "Grabovoi sequences belong to a spiritual tradition. Claims of restoration are not presented here as scientific facts. Physical wave and resonance phenomena do not demonstrate that reading or repeating these numbers produces the effects attributed to them.",
+          "You can use the sequence as a point of attention during a pause. The experience has personal meaning; it does not guarantee transformation or replace practical action and care.",
         ],
       },
       {
@@ -282,8 +282,8 @@ const en: typeof pt = {
         kicker: "Curiosity",
         title: "Fibonacci, geometry, and why lists diverge",
         body: [
-          "Proportions in flowers, galaxies, and Fibonacci spirals remind us that the universe reuses patterns with purpose. Grabovoi codes speak that same language of form and number — which is why geometry accompanies this house.",
-          "Grigori Grabovoi systematized thousands of sequences; over time, different tables circulated. There is no single “official” list, but intentions repeat. We choose the most used ones and keep the sentence explicit: vibration works with you and your acts — it does not replace anyone’s free will, or consultation, contract, or treatment when those are needed.",
+          "The Fibonacci sequence is a mathematical object. Its use in our visual language does not establish a causal link to Grabovoi codes or effects on events. Geometry is an aesthetic inspiration here.",
+          "Different lists of sequences attributed to Grabovoi circulate. This editorial selection arranges associations by intention; it does not certify an official list or the efficacy of codes. No number replaces consultation, contracts, treatment or another person’s autonomy.",
         ],
       },
     ],

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useClientReady } from "@/lib/numeros/use-client-ready";
 import { useSearchParams } from "next/navigation";
 import { codes, codeForDay, getCode, type CodeEntry } from "@/lib/numeros/codes";
 import { todayKey, useKeep } from "@/lib/numeros/keep";
@@ -16,7 +17,7 @@ export function NumerosPractice() {
   const codigo = params.get("codigo") ?? undefined;
   const { m, href, say } = useNumerosCopy();
   const { setNote, keep } = useKeep();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useClientReady();
   const [picked, setPicked] = useState<string | undefined>(codigo);
   const [step, setStep] = useState<Step>("escolher");
   const [phase, setPhase] = useState<"inhale" | "exhale">("inhale");
@@ -25,13 +26,11 @@ export function NumerosPractice() {
   const [typed, setTyped] = useState("");
   const [draft, setDraft] = useState("");
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
+  const [previousCodigo, setPreviousCodigo] = useState(codigo);
+  if (codigo !== previousCodigo) {
+    setPreviousCodigo(codigo);
     if (codigo) setPicked(codigo);
-  }, [codigo]);
+  }
 
   const code: CodeEntry | undefined = useMemo(() => {
     if (picked) return getCode(picked);
