@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 export default function RefundPage() {
   return (
     <LegalPage
+      contactEmail="suporte@palavrasdouniverso.com"
       eyebrow="Compra segura"
       title="Cancelamentos e reembolsos"
       intro="Queremos que toda compra seja clara, recuperável e tratada com respeito."
@@ -28,7 +29,7 @@ export default function RefundPage() {
         {
           title: "Falha de entrega",
           body:
-            "Se o pagamento for confirmado e o acesso não aparecer, entre na mesma conta usada na compra e tente a recuperação no Meu Universo. Persistindo a falha, use o canal de suporte informado no comprovante.",
+            "Se o pagamento for confirmado e o acesso não aparecer, entre na mesma conta usada na compra e tente a recuperação no Meu Universo. Persistindo a falha, fale com suporte@palavrasdouniverso.com.",
         },
         {
           title: "Após o reembolso",

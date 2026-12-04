@@ -1,5 +1,7 @@
 "use client";
 
+import { parsePublishedTestimonials, type PublishedTestimonial } from "@/lib/testimonials";
+
 import {
   ArrowRight,
   BadgeCheck,
@@ -578,13 +580,7 @@ const universeFeatureTokens = [
   "Padrões recorrentes",
 ];
 
-type PublishedTestimonial = {
-  id: string;
-  name: string;
-  location: string;
-  stars: number;
-  text: string;
-};
+
 
 const onboardingOptions: {
   id: string;
@@ -1249,11 +1245,9 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
     async function loadPublishedTestimonials() {
       try {
         const response = await fetch("/api/testimonials", { cache: "no-store" });
-        const data = (await response.json()) as {
-          testimonials?: PublishedTestimonial[];
-        };
-        if (!cancelled && response.ok && Array.isArray(data.testimonials)) {
-          setPublishedTestimonials(data.testimonials);
+        const data: unknown = await response.json();
+        if (!cancelled && response.ok) {
+          setPublishedTestimonials(parsePublishedTestimonials(data));
         }
       } catch {
         // Keep the feedback invitation visible without substituting editorial testimonials.
@@ -4797,7 +4791,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                         <p className="pdu-testimonials__location text-xs text-[#8d837b]">{t.location}</p>
                       </div>
                       <div className="flex gap-0.5">
-                        {Array.from({ length: t.stars }).map((_, i) => (
+                        {Array.from({ length: t.stars ?? 0 }).map((_, i) => (
                           <Star key={i} size={13} className="fill-[#f4d58d] text-[#f4d58d]" />
                         ))}
                       </div>

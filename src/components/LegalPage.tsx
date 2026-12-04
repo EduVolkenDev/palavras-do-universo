@@ -16,6 +16,7 @@ export function LegalPage(props: {
   visualAlt?: string;
   sections: { title: string; body: string }[];
   updatedAt?: string;
+  contactEmail?: string;
 }) {
   const { t } = useI18n();
   const visual = props.visual ?? PDU_ASSETS.brand.symbol;
@@ -45,6 +46,9 @@ export function LegalPage(props: {
         <p className="mt-5 text-base leading-7 text-[#6f615a]">{t(props.intro)}</p>
         <p className="mt-3 text-xs text-[#8a786b]">{t(props.updatedAt ?? "Atualizado em 13 de junho de 2026.")}</p>
 
+        {props.contactEmail ? <p className="mt-5 text-sm text-[#5f5149]">
+          {t("Contato de suporte e privacidade")}: <a className="underline underline-offset-4" href={`mailto:${props.contactEmail}`}>{props.contactEmail}</a>
+        </p> : null}
         <div className="mt-10 space-y-8">
           {props.sections.map((section) => (
             <section key={section.title}>

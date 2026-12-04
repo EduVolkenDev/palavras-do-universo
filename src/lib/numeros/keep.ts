@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 const KEY = "pdu-numeros-v1";
 
@@ -36,6 +36,7 @@ export function loadKeep(): Keep {
 
 function writeKeep(keep: Keep) {
   localStorage.setItem(KEY, JSON.stringify(keep));
+  window.dispatchEvent(new Event(KEY));
 }
 
 export function todayKey(date = new Date()): string {
@@ -44,37 +45,49 @@ export function todayKey(date = new Date()): string {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
+const EMPTY_KEEP = empty();
+let cachedRaw: string | null | undefined;
+let cachedKeep = EMPTY_KEEP;
+
+function snapshot() {
+  let raw: string | null = null;
+  try { raw = localStorage.getItem(KEY); } catch { return EMPTY_KEEP; }
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    cachedKeep = loadKeep();
+  }
+  return cachedKeep;
+}
+
+function subscribe(callback: () => void) {
+  window.addEventListener(KEY, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(KEY, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+const serverSnapshot = () => EMPTY_KEEP;
+const readySnapshot = () => true;
+const serverReadySnapshot = () => false;
+
 export function useKeep() {
-  const [keep, setKeep] = useState<Keep>(empty);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    setKeep(loadKeep());
-    setReady(true);
-  }, []);
-
+  const keep = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
+  const ready = useSyncExternalStore(subscribe, readySnapshot, serverReadySnapshot);
   const toggle = useCallback((slug: string) => {
-    setKeep((prev) => {
-      const saved = prev.saved.includes(slug)
-        ? prev.saved.filter((item) => item !== slug)
-        : [...prev.saved, slug];
-      const next = { ...prev, saved };
-      writeKeep(next);
-      return next;
-    });
+    const prev = snapshot();
+    const saved = prev.saved.includes(slug)
+      ? prev.saved.filter((item) => item !== slug)
+      : [...prev.saved, slug];
+    writeKeep({ ...prev, saved });
   }, []);
-
   const setNote = useCallback((key: string, note: string) => {
-    setKeep((prev) => {
-      const notes = { ...prev.notes };
-      const trimmed = note.trim();
-      if (trimmed) notes[key] = trimmed;
-      else delete notes[key];
-      const next = { ...prev, notes };
-      writeKeep(next);
-      return next;
-    });
+    const prev = snapshot();
+    const notes = { ...prev.notes };
+    const trimmed = note.trim();
+    if (trimmed) notes[key] = trimmed;
+    else delete notes[key];
+    writeKeep({ ...prev, notes });
   }, []);
-
   return { keep, ready, toggle, setNote };
 }

@@ -24,7 +24,9 @@ export async function GET() {
     id: feedback.id,
     name: feedback.display_name?.trim() || "Pessoa da comunidade",
     location: "Experiência compartilhada",
-    stars: Math.min(5, Math.max(1, feedback.resonance_score ?? 5)),
+    stars: Number.isInteger(feedback.resonance_score) && feedback.resonance_score >= 1 && feedback.resonance_score <= 5
+      ? feedback.resonance_score
+      : null,
     text: feedback.message,
   }));
 

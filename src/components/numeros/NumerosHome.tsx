@@ -1,19 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { codeForDay, type CodeEntry } from "@/lib/numeros/codes";
+import { useClientReady } from "@/lib/numeros/use-client-ready";
+import { codeForDay } from "@/lib/numeros/codes";
 import { useNumerosCopy } from "@/lib/numeros/use-copy";
 import { Eyebrow } from "./NumerosShell";
 import styles from "./NumerosShell.module.css";
 
 export function NumerosHome() {
   const { m, href, say } = useNumerosCopy();
-  const [today, setToday] = useState<CodeEntry | null>(null);
-
-  useEffect(() => {
-    setToday(codeForDay(new Date()));
-  }, []);
+  const ready = useClientReady();
+  const today = ready ? codeForDay(new Date()) : null;
 
   return (
     <div className={`${styles.stack} ${styles.rise}`}>

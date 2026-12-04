@@ -1,0 +1,18 @@
+VOLYNX audit 2026-12-04 — isolated remediation batch
+No merge/deploy. No prices, billing, permissions or real data changed. Not production-homologated.
+
+P01 | validado localmente; não publicado | PR8 remove contador de calendário; ausência de fórmula/fallback no diff | Métrica real e homologação de produção não realizadas
+
+P02 | implementação parcial | Validação de payload; nota ausente não vira 5 estrelas; 5 testes da API/normalizador; QA vazio/erro/sucesso | Comprovar autoria/origem, moderação e retirada de consentimento; consentimento não prova autenticidade
+
+P03 | implementação parcial | Avisos PT/EN; mapa de pergunta/contexto → Anthropic direto ou gateway; gateway ativo v15 inspecionado | Configuração efetiva do Worker PDU, retenção, logs e exclusão; não encerrado
+
+P04 | implementação parcial | Numerologia PT/EN sem ponte causal com física/Fibonacci; metadados e regras de IA revisados | Avaliação adversarial de respostas reais da Lume/leituras e revisão editorial final
+
+P05 | implementação parcial | Contato suporte@palavrasdouniverso.com em privacidade e reembolsos; endereço coincide com login/reply-to existentes | Validar recebimento, responsável e prazo operacional; nenhum SLA inventado
+
+P07 | implementação parcial | Removida linguagem de decisão que não pode esperar do catálogo PT/EN; instruções contra pressão comercial | Homologar respostas de IA e revisar jornada completa
+
+P10 | implementação parcial | Política nomeia Anthropic e categorias de conteúdo/contexto; persistência de perguntas/leituras identificada | Retenção efetiva por categoria, backups, exclusão e logs não verificados
+
+Validation: Next build with QA placeholders;139 critical tests passed;lint0 errors/1 existing warning;32 browser cases;bookmark persistence/cross-tab passed. Global i18n audit108 findings, same count as baseline. Testimonial origin and deployed PDU retention remain unverified.

@@ -1160,7 +1160,9 @@ export async function POST(req: Request) {
 	- Varie ritmo e vocabulário; não reutilize frases prontas de leituras anteriores quando a memória indicar recorrência.
 	- Explique primeiro a carta em linguagem humana e depois conecte esse sentido à pergunta da pessoa; não entregue uma lista técnica de palavras-chave.
 	- Escreva toda a resposta em ${locale === "en" ? "inglês claro e natural" : "português brasileiro claro e natural"}.
-	- Sem fatalismo, sem datas e sem promessas absolutas.
+	- Trate códigos numéricos e vibração como práticas simbólicas, sem mecanismo científico demonstrado ou promessa de cura, riqueza ou controle de outra pessoa.
+- Nunca use sofrimento ou urgência para incentivar compras ou leituras repetidas; reflexão pode ser suficiente e decisões importantes pedem apoio adequado.
+- Sem fatalismo, sem datas e sem promessas absolutas.
 	- Não diga que sabe o que outra pessoa sente ou fará.
 	- Foque no que é melhor para a pessoa: clareza, cuidado, limite, decisão e presença.
 	- Se a pergunta envolver amor, não alimente ansiedade; devolva eixo para a pessoa.

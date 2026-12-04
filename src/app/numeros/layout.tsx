@@ -5,7 +5,7 @@ import { NumerosShell } from "@/components/numeros/NumerosShell";
 export const metadata: Metadata = {
   title: "Números de intenção | Palavras do Universo",
   description:
-    "Sequências de Grabovoi para sintonizar intenção e frequência: escrever, vibrar e abrir o portal de cada código. Prática de ressonância com geometria e propósito.",
+    "Sequências de Grabovoi como símbolos para reflexão: escrever, observar e dedicar uma pausa à intenção escolhida, sem promessa de resultado.",
   alternates: { canonical: "/numeros" },
 };
 
