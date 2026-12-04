@@ -586,30 +586,6 @@ type PublishedTestimonial = {
   text: string;
 };
 
-const testimonials: PublishedTestimonial[] = [
-  {
-    id: "editorial-camila",
-    name: "Camila R.",
-    location: "São Paulo, SP",
-    stars: 5,
-    text: "Eu esperava algo genérico, mas a leitura foi cirúrgica. Nomeou exatamente o que eu não estava conseguindo verbalizar sobre minha situação no trabalho. Fiz a Clareza Urgente e tomei uma decisão que há meses eu adiava.",
-  },
-  {
-    id: "editorial-thiago",
-    name: "Thiago M.",
-    location: "Belo Horizonte, MG",
-    stars: 5,
-    text: "Nunca fui de tarot, mas o tom aqui é diferente — sem fatalismo, sem promessa vazia. É mais como uma conversa honesta com você mesmo mediada por símbolos. Já uso a mensagem diária todo dia antes de começar o trabalho.",
-  },
-  {
-    id: "editorial-fernanda",
-    name: "Fernanda L.",
-    location: "Florianópolis, SC",
-    stars: 5,
-    text: "Assino o Círculo há dois meses. O que mais me surpreendeu foi perceber padrões no meu histórico de leituras — sempre aparecem as mesmas cartas quando entro em ciclos de ansiedade. Isso sozinho já valeu a assinatura.",
-  },
-];
-
 const onboardingOptions: {
   id: string;
   label: string;
@@ -1261,8 +1237,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
     PublishedTestimonial[]
   >([]);
   const [testimonialsPaused, setTestimonialsPaused] = useState(false);
-  const visibleTestimonials =
-    publishedTestimonials.length > 0 ? publishedTestimonials : testimonials;
+  const visibleTestimonials = publishedTestimonials;
   const carouselTestimonials =
     visibleTestimonials.length > 1
       ? [...visibleTestimonials, ...visibleTestimonials]
@@ -1281,7 +1256,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
           setPublishedTestimonials(data.testimonials);
         }
       } catch {
-        // Editorial fallback remains visible if the public feedback feed is unavailable.
+        // Keep the feedback invitation visible without substituting editorial testimonials.
       }
     }
 
@@ -3312,14 +3287,6 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                   </span>
                   {t("Jornada privada")}
                 </div>
-                <div className="pdu-proof-chip pdu-proof-chip--gold">
-                  <span className="pdu-mini-sigil">
-                    <Image src={PDU_ASSETS.icons.book} alt="" fill sizes="1.6rem" className="object-contain" />
-                  </span>
-                  {(1240 + (new Date().getDate() * 37 + new Date().getMonth() * 113) % 380).toLocaleString(locale)}
-                  {" "}
-                  {locale === "en" ? "readings opened today" : "leituras abertas hoje"}
-                </div>
               </div>
 
               {push.state === "default" ? (
@@ -4485,7 +4452,9 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
               <span className="pdu-mini-sigil pdu-mini-sigil--light">
                 <Image src={PDU_ASSETS.icons.shield} alt="" fill sizes="1.35rem" className="object-contain" />
               </span>
-              Suas perguntas são privadas e nunca compartilhadas
+              {locale === "en"
+                ? "Questions may be processed by AI, as described in our Privacy Policy."
+                : "Perguntas podem ser processadas por IA, conforme nossa Política de Privacidade."}
             </span>
           </div>
        </div>
@@ -4790,13 +4759,14 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
         <div className="pdu-reveal mx-auto max-w-7xl">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#f5d896]">
-              O que as pessoas estão vivendo
+              {locale === "en" ? "Community feedback" : "Experiências da comunidade"}
             </p>
             <h2 className="brand-serif mt-3 text-3xl font-semibold text-[#fff7e8] sm:text-4xl">
-              Clareza que virou decisão real.
+              {locale === "en" ? "Your experience matters." : "Sua experiência importa."}
             </h2>
           </div>
 
+          {visibleTestimonials.length > 0 ? (
           <div
             className={`pdu-testimonials__carousel mt-10 ${testimonialsPaused ? "is-paused" : ""}`}
             role="region"
@@ -4847,6 +4817,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
               </button>
             ) : null}
           </div>
+          ) : null}
 
           <div className="pdu-feedback-invitation mt-10">
             <div className="pdu-feedback-invitation__art" aria-hidden="true">
@@ -4900,7 +4871,9 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
               <span className="pdu-mini-sigil">
                 <Image src={PDU_ASSETS.icons.shield} alt="" fill sizes="1.35rem" className="object-contain" />
               </span>
-              Suas perguntas são privadas e nunca compartilhadas
+              {locale === "en"
+                ? "Questions may be processed by AI, as described in our Privacy Policy."
+                : "Perguntas podem ser processadas por IA, conforme nossa Política de Privacidade."}
             </span>
           </div>
         </div>
