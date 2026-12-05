@@ -1,0 +1,5 @@
+P03 / P10 — Contextual AI disclosure in the reading route
+Public-browser inspection found both earlier AI notices inside sections hidden by the dedicated reading route. Their rectangles were 0x0 while the question input and submit button were visible.
+The question input now references an adjacent PT/EN AI-processing notice through aria-describedby. The notice appears before the reading action and links to the privacy policy with the current language.
+No reading request, price, billing, access rule, asset or layout system changed. Provider retention, effective runtime configuration, logging and deletion remain open; this is not a declaration that P03/P10 are fully closed.
+Validation: 139 critical tests, component lint and Next build with public QA placeholders passed. Browser acceptance checks cover PT/EN at 390/1440, visible disclosure before submission, accessible association and language-preserving policy links. No reading was submitted in those checks.

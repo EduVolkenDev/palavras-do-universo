@@ -3685,6 +3685,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                     </div>
                     <textarea
                       id="question"
+                      aria-describedby="question-ai-disclosure"
                       value={question}
                       onChange={(event) => {
                         setSuggestedQuestionSource("");
@@ -3698,6 +3699,18 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                           : "Ou escreva sua própria pergunta aqui..."
                       }
                     />
+
+                    <p id="question-ai-disclosure" className="mt-2 text-xs leading-5 text-[#cfc4b9]">
+                      {locale === "en"
+                        ? "To generate your reading, your question and the necessary context are processed by AI providers. "
+                        : "Para gerar sua leitura, sua pergunta e o contexto necessário são processados por provedores de IA. "}
+                      <Link
+                        href={`/privacidade?lang=${locale === "en" ? "en" : "pt"}`}
+                        className="underline underline-offset-4 hover:text-[#fff7e8]"
+                      >
+                        {locale === "en" ? "See our Privacy Policy." : "Veja nossa Política de Privacidade."}
+                      </Link>
+                    </p>
 
                     <button
                       type="button"
