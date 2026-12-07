@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import {
@@ -19,6 +20,8 @@ import { translations } from "@/lib/i18n/translations";
 import { useRouter } from "next/navigation";
 import {
   getDefaultProductCurrency,
+  normalizeProductCurrency,
+  type ProductCurrency,
   PRODUCT_CURRENCY_COOKIE_NAME,
   PRODUCT_CURRENCY_OVERRIDE_STORAGE_KEY,
   PRODUCT_CURRENCY_STORAGE_KEY,
@@ -111,6 +114,8 @@ export function I18nProvider({
 }) {
   const [locale, updateLocale] = useState<Locale>(initialLocale);
   const router = useRouter();
+  // Capture only the incoming URL, not a currency later derived from language.
+  const initialUrlCurrency = useRef<ProductCurrency | null | undefined>(undefined);
 
   const setLocale = useCallback((nextLocale: Locale) => {
     updateLocale(nextLocale);
@@ -135,12 +140,12 @@ export function I18nProvider({
       // Cookie persistence is best-effort; the visible locale state is primary.
     }
 
-    let hasManualCurrencyOverride = false;
+    let hasManualCurrencyOverride = Boolean(initialUrlCurrency.current);
     try {
-      hasManualCurrencyOverride =
+      hasManualCurrencyOverride = Boolean(initialUrlCurrency.current) ||
         window.localStorage?.getItem(PRODUCT_CURRENCY_OVERRIDE_STORAGE_KEY) === "1";
     } catch {
-      hasManualCurrencyOverride = false;
+      hasManualCurrencyOverride = Boolean(initialUrlCurrency.current);
     }
 
     if (!hasManualCurrencyOverride) {
@@ -172,6 +177,21 @@ export function I18nProvider({
   }, [router]);
 
   useEffect(() => {
+    if (initialUrlCurrency.current === undefined) {
+      initialUrlCurrency.current = normalizeProductCurrency(new URLSearchParams(window.location.search).get("currency"));
+      if (initialUrlCurrency.current) {
+        const currency = initialUrlCurrency.current;
+        try {
+          window.localStorage?.setItem(PRODUCT_CURRENCY_STORAGE_KEY, currency);
+          window.localStorage?.setItem(PRODUCT_CURRENCY_OVERRIDE_STORAGE_KEY, "1");
+        } catch { /* Keep the explicit choice in memory if storage is unavailable. */ }
+        try {
+          const secure = window.location.protocol === "https:" ? "; secure" : "";
+          document.cookie = `${PRODUCT_CURRENCY_COOKIE_NAME}=${currency}; path=/; max-age=31536000; samesite=lax${secure}`;
+        } catch { /* Cookie persistence is best-effort. */ }
+        window.dispatchEvent(new CustomEvent("pdu:currency-changed", { detail: { currency } }));
+      }
+    }
     const preferredLocale = getInitialLocale();
     const timeout = window.setTimeout(() => {
       if (preferredLocale !== initialLocale) setLocale(preferredLocale);

@@ -96,21 +96,11 @@ export function ProductCurrencyProvider({
   }, []);
 
   useEffect(() => {
-    let hasManualCurrencyOverride = false;
-    try {
-      hasManualCurrencyOverride =
-        window.localStorage?.getItem(PRODUCT_CURRENCY_OVERRIDE_STORAGE_KEY) === "1";
-    } catch {
-      hasManualCurrencyOverride = false;
-    }
-
     const preferredLocale =
       new URLSearchParams(window.location.search).get("lang") ||
       document.documentElement.lang ||
       null;
-    const preferredCurrency = hasManualCurrencyOverride
-      ? readBrowserCurrency(initialCurrency)
-      : getDefaultProductCurrency(preferredLocale);
+    const preferredCurrency = readBrowserCurrency(getDefaultProductCurrency(preferredLocale));
     const timer = window.setTimeout(() => {
       setCurrencyState((currentCurrency) =>
         currentCurrency === preferredCurrency ? currentCurrency : preferredCurrency
