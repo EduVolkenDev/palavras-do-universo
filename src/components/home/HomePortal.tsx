@@ -88,7 +88,7 @@ export default function HomePortal({ navigationParams }: { navigationParams: Rec
           </details>
           <Link className={styles.accountLink} href={href("/meu-universo")}>{text("Meu Universo", "My Universe")}</Link>
           <Link className={styles.headerCta} href={href("/leitura?product=clareza_urgente")}>
-            {text("Quero clareza urgente", "I need clarity now")}<ArrowRight size={16} aria-hidden="true" />
+            {text("Abrir uma leitura", "Open a reading")}<ArrowRight size={16} aria-hidden="true" />
           </Link>
         </nav>
       </header>
