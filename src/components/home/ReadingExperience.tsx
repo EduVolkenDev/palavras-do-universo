@@ -44,6 +44,7 @@ import {
 } from "@/lib/product/catalog";
 import { ProductCurrencySwitch } from "@/components/ProductCurrencySwitch";
 import { formatProductPrice } from "@/lib/product/pricing";
+import { withNavigationPreferences } from "@/lib/navigation/preferences";
 import { useProductCurrency } from "@/lib/product/useProductCurrency";
 import type { DailyMessage } from "@/lib/daily/message";
 import {
@@ -1162,6 +1163,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
   const { locale, t } = useI18n();
   const { currency: productCurrency, setCurrency: setProductCurrency } =
     useProductCurrency(locale);
+  const navigationHref = (path: string) => withNavigationPreferences(path, locale, productCurrency);
   const [userId, setUserId] = useState("");
   const [theme, setTheme] = useState("love");
   const [portalIntentId, setPortalIntentId] = useState("atravessar");
@@ -2973,7 +2975,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                     </span>
                   </a>
                   <Link
-                    href="/carta-do-dia"
+                    href={navigationHref("/carta-do-dia")}
                     role="menuitem"
                     onClick={() => setExploreMenuOpen(false)}
                   >
@@ -2984,7 +2986,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                     </span>
                   </Link>
                   <Link
-                    href="/tiradas"
+                    href={navigationHref("/tiradas")}
                     role="menuitem"
                     onClick={() => setExploreMenuOpen(false)}
                   >
@@ -2995,7 +2997,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                     </span>
                   </Link>
                   <Link
-                    href="/baralho"
+                    href={navigationHref("/baralho")}
                     role="menuitem"
                     onClick={() => setExploreMenuOpen(false)}
                   >
@@ -3006,7 +3008,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                     </span>
                   </Link>
                   <Link
-                    href="/lab"
+                    href={navigationHref("/lab")}
                     role="menuitem"
                     onClick={() => setExploreMenuOpen(false)}
                   >
@@ -3017,7 +3019,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                     </span>
                   </Link>
                   <Link
-                    href="/numeros"
+                    href={navigationHref("/numeros")}
                     role="menuitem"
                     onClick={() => setExploreMenuOpen(false)}
                   >
@@ -3031,17 +3033,17 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
               ) : null}
             </div>
             <Link
-              href="/astrologia"
+              href={navigationHref("/astrologia")}
               className="inline-flex items-center gap-2 rounded-full border border-[#f4d58d]/35 bg-[#f4d58d]/10 px-3 py-2 text-[#f5d896] transition hover:border-[#f4d58d]/70 hover:bg-[#f4d58d]/18"
             >
               <MoonStar size={15} aria-hidden="true" />
               {t("Astrologia")}
             </Link>
-            <Link href="/profissionais" className="pdu-site-header__nav-link">
+            <Link href={navigationHref("/profissionais")} className="pdu-site-header__nav-link">
               {t("Profissionais")}
             </Link>
             <Link
-              href="/meu-universo"
+              href={navigationHref("/meu-universo")}
               className="pdu-site-header__profile"
               aria-label={t("Meu espaço")}
             >
@@ -3056,7 +3058,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
           </nav>
 
           <Link
-            href="/clareza-urgente"
+            href={navigationHref("/clareza-urgente")}
             onClick={() => setExploreMenuOpen(false)}
             className="pdu-site-header__cta hidden items-center gap-2 rounded-full bg-[#f4d58d] px-4 py-2 text-sm font-semibold text-[#1c1308] shadow-[0_14px_38px_rgba(244,213,141,0.22)] hover:bg-[#ffe3a3] sm:inline-flex"
           >
@@ -3066,7 +3068,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
 
           <div className="pdu-site-header__mobile-actions flex items-center gap-2 md:hidden">
             <Link
-              href="/meu-universo"
+              href={navigationHref("/meu-universo")}
               className="pdu-site-header__mobile-account inline-flex items-center gap-1.5 rounded-full border border-[#f4d58d]/45 bg-[#f4d58d]/12 px-3 py-2 text-xs font-semibold text-[#fff7e8]"
               aria-label={t("Meu espaço")}
             >
@@ -3116,7 +3118,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
               <Link
-                href="/astrologia"
+                href={navigationHref("/astrologia")}
                 className="pdu-mobile-menu__featured"
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -3147,7 +3149,7 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
               <Link
-                href="/meu-universo"
+                href={navigationHref("/meu-universo")}
                 className="pdu-mobile-menu__profile-card"
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -3164,37 +3166,37 @@ export default function ReadingExperience({ readingOnly = false }: { readingOnly
             <div className="pdu-mobile-menu__group">
               <p>{t("Explorar")}</p>
               <nav className="grid gap-1" aria-label={t("Explorar")}>
-                <Link href="/astrologia" onClick={() => setMobileMenuOpen(false)}>
+                <Link href={navigationHref("/astrologia")} onClick={() => setMobileMenuOpen(false)}>
                   {t("Astrologia")}
                 </Link>
                 <a href="#produtos" onClick={() => setMobileMenuOpen(false)}>
                   {t("Leituras")}
                 </a>
-                <Link href="/carta-do-dia" onClick={() => setMobileMenuOpen(false)}>
+                <Link href={navigationHref("/carta-do-dia")} onClick={() => setMobileMenuOpen(false)}>
                   {t("Carta do Dia")}
                 </Link>
-                <Link href="/tiradas" onClick={() => setMobileMenuOpen(false)}>
+                <Link href={navigationHref("/tiradas")} onClick={() => setMobileMenuOpen(false)}>
                   {t("Tiradas")}
                 </Link>
-                <Link href="/baralho" onClick={() => setMobileMenuOpen(false)}>
+                <Link href={navigationHref("/baralho")} onClick={() => setMobileMenuOpen(false)}>
                   {t("Baralho")}
                 </Link>
-                <Link href="/numeros" onClick={() => setMobileMenuOpen(false)}>
+                <Link href={navigationHref("/numeros")} onClick={() => setMobileMenuOpen(false)}>
                   {locale === "en" ? "Numbers of intention" : "Números de intenção"}
                 </Link>
-                <Link href="/lab" onClick={() => setMobileMenuOpen(false)}>
+                <Link href={navigationHref("/lab")} onClick={() => setMobileMenuOpen(false)}>
                   {locale === "en" ? "Rituals" : "Rituais"}
                 </Link>
               </nav>
             </div>
             <div className="pdu-mobile-menu__group pdu-mobile-menu__group--last">
               <p>{t("Apoio humano")}</p>
-              <Link href="/profissionais" onClick={() => setMobileMenuOpen(false)}>
+              <Link href={navigationHref("/profissionais")} onClick={() => setMobileMenuOpen(false)}>
                 {t("Conhecer profissionais")}
               </Link>
             </div>
             <Link
-              href="/meu-universo"
+              href={navigationHref("/meu-universo")}
               onClick={() => setMobileMenuOpen(false)}
               className="pdu-mobile-menu__auth-cta"
               data-testid="mobile-account-entry"
