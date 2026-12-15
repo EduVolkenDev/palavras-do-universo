@@ -58,11 +58,11 @@ try {
     assert(spread.positions.length === 3, `${key} must preserve its three-position reading format`);
   }
   const expectedMarketPrices = {
-    caminho_3_cartas: { BRL: 1290, GBP: 600 },
-    sinais_do_amor: { BRL: 1590, GBP: 700 },
+    caminho_3_cartas: { BRL: 990, GBP: 600 },
+    sinais_do_amor: { BRL: 1290, GBP: 700 },
     energia_da_semana: { BRL: 1790, GBP: 800 },
     relacionar: { BRL: 1790, GBP: 800 },
-    clareza_urgente: { BRL: 2290, GBP: 1000 },
+    clareza_urgente: { BRL: 1990, GBP: 1000 },
     tirada_diamante: { BRL: 2290, GBP: 1000 },
     mapa_do_momento: { BRL: 2290, GBP: 1000 },
     o_paradoxo: { BRL: 2290, GBP: 1000 },
