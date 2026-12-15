@@ -252,7 +252,7 @@ try {
   const expected =
     productKey === INTERNAL_TEST_PRODUCT_KEY
       ? { BRL: 50, GBP: 50 }
-      : { BRL: 1290, GBP: 600 };
+      : { BRL: 990, GBP: 600 };
   const sessions = [];
 
   for (const currency of ["BRL", "GBP"]) {
