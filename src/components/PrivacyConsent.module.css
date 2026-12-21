@@ -11,3 +11,7 @@
 .panel a { font-size: .8rem; color: #f4d58d; text-decoration: underline; text-underline-offset: 3px; }
 .root :is(button, a):focus-visible { outline: 3px solid #f4d58d; outline-offset: 4px; }
 @media (max-width: 600px) { .root { left: .75rem; bottom: calc(5.5rem + env(safe-area-inset-bottom)); max-width: calc(100vw - 1.5rem); } .panel { width: calc(100vw - 1.5rem); max-height: calc(100dvh - 11rem); } }
+
+/* On the daily card page, keep the privacy trigger in document flow, away from the artwork. */
+:global(body:has(.pdu-daily-card-experience)) .root { position: relative; inset: auto; margin: .75rem 1rem 0; }
+:global(body:has(.pdu-daily-card-experience)) .panel { position: fixed; top: 5rem; bottom: auto; left: 1rem; max-height: calc(100dvh - 7rem); }

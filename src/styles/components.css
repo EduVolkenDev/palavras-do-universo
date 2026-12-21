@@ -12044,3 +12044,24 @@ body:has(.pdu-not-found) .pdu-lume-ambient {
   opacity: 1;
   transform: none;
 }
+
+/* Keep route-level controls on the same dark rail, outside the card artwork. */
+body:has(.pdu-daily-card-experience) { background: #09080d; }
+body:has(.pdu-daily-card-experience) .pdu-language-switcher { position: absolute; top: .75rem; right: 1rem; bottom: auto; }
+
+/* Daily card: retain desktop columns; place the symbol before supporting details on mobile. */
+@media (max-width: 1023px) {
+  .pdu-daily-card-experience > section { padding-top: 1.5rem; }
+  .pdu-daily-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "card" "details" "reading"; gap: 1.5rem; }
+  .pdu-daily-intro-column, .pdu-daily-reading-column { display: contents; }
+  .pdu-daily-intro { grid-area: intro; }
+  .pdu-daily-intro > p:first-child { margin-bottom: .75rem; }
+  .pdu-daily-intro h1 { font-size: 2rem; line-height: 1.05; }
+  .pdu-daily-intro h1 + p { margin-top: .75rem; font-size: .875rem; line-height: 1.5rem; }
+  .pdu-daily-layout .pdu-daily-card-reveal { grid-area: card; }
+  .pdu-daily-details { grid-area: details; min-width: 0; }
+  .pdu-daily-layout .pdu-message-field { grid-area: reading; min-width: 0; }
+  .pdu-daily-metadata { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .pdu-daily-metadata .pdu-micro-field { min-height: 0; padding-bottom: .75rem; overflow-wrap: anywhere; }
+  .pdu-daily-metadata .pdu-micro-field > p:first-of-type { margin-top: .5rem; font-size: .625rem; }
+}

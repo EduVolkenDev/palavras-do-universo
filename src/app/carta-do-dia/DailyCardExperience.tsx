@@ -11,23 +11,23 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { SaveDailyCardButton } from "@/components/SaveDailyCardButton";
+import { SaveToDiaryButton } from "@/components/SaveToDiaryButton";
+import { dailyCardForDiary } from "@/lib/client/daily-card-diary";
 import { useI18n } from "@/components/I18nProvider";
 
 type DailyCard = {
   today: {
     key: string;
     label: string;
+    timeZone: string;
   };
-  openingKey: string;
+  observedAt?: string;
   card: {
     key: string;
     name: string;
     reversed: boolean;
     assetPath: string;
     keywords: string[];
-    coreMeaning: string;
-    lifeQuestion: string;
   };
   reading: {
     keyword: string;
@@ -35,13 +35,7 @@ type DailyCard = {
     lifeQuestion: string;
     meaning: string;
     counsel: string;
-    reflection_prompt: string;
     ritual: string;
-  };
-  daily_context: {
-    source: "carta_do_dia";
-    suggested_focus: string;
-    energy: string;
   };
 };
 
@@ -112,24 +106,7 @@ export function DailyCardExperience() {
     return () => controller.abort();
   }, [locale]);
 
-  const dailyPayload = daily
-    ? {
-        date_key: daily.today.key,
-        date_label: daily.today.label,
-        opening_key: daily.openingKey,
-        card: {
-          key: daily.card.key,
-          name: daily.card.name,
-          reversed: daily.card.reversed,
-          asset_path: daily.card.assetPath,
-          keywords: daily.card.keywords,
-          core_meaning: daily.card.coreMeaning,
-          life_question: daily.card.lifeQuestion,
-        },
-        reading: daily.reading,
-        daily_context: daily.daily_context,
-      }
-    : null;
+  const diaryReading = daily ? dailyCardForDiary(daily, locale) : null;
 
   return (
     <main className="pdu-home pdu-daily-card-experience min-h-screen text-[#f8efe2]">
@@ -155,8 +132,9 @@ export function DailyCardExperience() {
 
       <section className="relative px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
         <div className="pdu-veil" />
-        <div className="relative z-10 mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
-          <div>
+        <div className="pdu-daily-layout relative z-10 mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
+          <div className="pdu-daily-intro-column">
+            <div className="pdu-daily-intro">
             <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#f4d58d]/25 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold uppercase tracking-normal text-[#f5d896]">
               <MoonStar size={14} />
               {t("Carta do Dia")}
@@ -176,7 +154,9 @@ export function DailyCardExperience() {
               </p>
             ) : null}
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            </div>
+            <div className="pdu-daily-details">
+            <div className="pdu-daily-metadata mt-8 grid gap-4 sm:grid-cols-3">
               {[
                 {
                   label: "Abertura",
@@ -211,17 +191,17 @@ export function DailyCardExperience() {
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              {dailyPayload ? <SaveDailyCardButton payload={dailyPayload} /> : null}
               <Link
                 href="/baralho"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.06] px-5 py-3 text-sm font-semibold text-[#f8efe2] hover:border-[#f4d58d]/45 hover:bg-white/[0.1]"
               >
-                Explorar o baralho
+                {t("Explorar o baralho")}
               </Link>
+            </div>
             </div>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-center">
+          <div className="pdu-daily-reading-column grid gap-8 lg:grid-cols-[0.86fr_1.14fr] lg:items-center">
             <div
               className={`pdu-card-float pdu-daily-card-reveal mx-auto w-full max-w-sm ${
                 opening ? "is-opening" : "is-open"
@@ -233,7 +213,7 @@ export function DailyCardExperience() {
               {daily ? (
                 <Image
                   src={daily.card.assetPath}
-                  alt={`Carta do dia: ${daily.card.name}`}
+                  alt={`${locale === "en" ? "Card of the day" : "Carta do dia"}: ${daily.card.name}`}
                   width={520}
                   height={832}
                   priority
@@ -333,7 +313,13 @@ export function DailyCardExperience() {
                 </div>
               ) : null}
 
-              <div className="mt-7">
+              {diaryReading ? (
+                <div className="mt-7 border-t border-white/10 pt-4">
+                  <SaveToDiaryButton key={diaryReading.readingId} reading={diaryReading} english={locale === "en"} />
+                </div>
+              ) : null}
+
+              <div className="mt-5">
                 <Link
                   href="/#leitura"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.06] px-5 py-3 text-sm font-semibold text-[#f8efe2] hover:border-[#f4d58d]/45 hover:bg-white/[0.1]"

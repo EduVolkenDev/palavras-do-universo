@@ -83,10 +83,10 @@ export function normalizeTimeZone(value?: string | null) {
   }
 }
 
-export function getZonedDay(timeZoneInput?: string | null): ZonedDay {
+export function getZonedDay(timeZoneInput?: string | null, now = new Date()): ZonedDay {
   const timeZone = normalizeTimeZone(timeZoneInput);
   const formatter = getFormatter(timeZone);
-  const parts = formatter.formatToParts(new Date());
+  const parts = formatter.formatToParts(now);
   const get = (type: string) =>
     parts.find((part) => part.type === type)?.value ?? "";
 

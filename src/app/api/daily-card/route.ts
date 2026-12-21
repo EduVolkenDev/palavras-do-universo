@@ -127,7 +127,8 @@ function buildDailyPayload(
 export function GET(req: NextRequest) {
   const timeZone = normalizeTimeZone(req.nextUrl.searchParams.get("tz"));
   const locale = req.nextUrl.searchParams.get("locale") ?? "pt-BR";
-  const today = getZonedDay(timeZone);
+  const observedAt = new Date();
+  const today = getZonedDay(timeZone, observedAt);
   const todayLabel = formatZonedDayLabel(today, locale);
   const visitorSeed =
     req.cookies.get(VISITOR_SEED_COOKIE_NAME)?.value ?? randomUUID();
@@ -142,7 +143,10 @@ export function GET(req: NextRequest) {
 
   const response = NextResponse.json({
     ok: true,
-    daily: buildDailyPayload(opening, todayLabel, today.timeZone, locale),
+    daily: {
+      ...buildDailyPayload(opening, todayLabel, today.timeZone, locale),
+      observedAt: observedAt.toISOString(),
+    },
     expiresAt: locale.startsWith("en")
       ? `midnight in ${today.timeZone}`
       : `meia-noite em ${today.timeZone}`,

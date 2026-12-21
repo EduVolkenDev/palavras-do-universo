@@ -1,4 +1,5 @@
 export type DiaryReadingInput = {
+  kind?: 'daily_card';
   readingId: string | null;
   occurredAt: string;
   timezone: string;
@@ -32,6 +33,7 @@ export async function buildDiaryReading(input: DiaryReadingInput) {
   if (!/^[a-zA-Z0-9_-]{1,120}$/.test(readingId)) throw new Error('Invalid reading ID');
   const reading = {
     version: 1 as const, app: 'pdu' as const, readingId,
+    ...(input.kind === 'daily_card' ? {kind: input.kind} : {}),
     occurredAt: new Date(input.occurredAt).toISOString(), timezone: input.timezone,
     locale: input.locale === 'en' ? 'en' as const : 'pt-BR' as const,
     question: input.question.trim(), spreadLabel: input.spreadLabel.trim(),
