@@ -418,6 +418,7 @@ export default function LumeGuide() {
             aria-label={`${LUME_NAME} — ${locale === "en" ? "guidance" : "orientação"}`}
             role="dialog"
             aria-modal="true"
+            aria-describedby="lume-ai-processing-notice"
             data-lume-visual-state={visual.state}
           >
           <header className="pdu-lume-guide-panel__header flex items-center gap-3 border-b border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(244,213,141,0.2),transparent_44%),#16131d] p-4">
@@ -452,6 +453,14 @@ export default function LumeGuide() {
               <X size={17} />
             </button>
           </header>
+          <p id="lume-ai-processing-notice" className="shrink-0 border-b border-white/10 px-4 py-2 text-xs leading-5 text-[#cfc4b9]">
+            {locale === "en"
+              ? "AI services may process your question, current or previous readings and relevant profile or journey context. "
+              : "Serviços de IA podem processar sua pergunta, leituras atuais ou anteriores e contexto relevante do perfil ou da jornada. "}
+            <Link href="/privacidade" onClick={closeLume} className="text-[#f5d896] underline underline-offset-2">
+              {locale === "en" ? "Privacy policy" : "Política de privacidade"}
+            </Link>
+          </p>
 
           <div className="pdu-lume-guide-panel__body min-h-0 flex-1 space-y-3 overflow-y-auto p-4" aria-live="polite" aria-busy={aiPending}>
             {visibleMessages.map((message) => (
@@ -489,6 +498,7 @@ export default function LumeGuide() {
                     key={suggestion}
                     type="button"
                     onClick={() => askSuggestion(suggestion)}
+                    aria-describedby="lume-ai-processing-notice"
                     className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-2 text-left text-xs text-[#e8dbcc] transition hover:border-[#a7d7c5]/60 hover:bg-[#a7d7c5]/10"
                   >
                     {suggestion}
@@ -505,12 +515,14 @@ export default function LumeGuide() {
               className="min-w-0 flex-1 rounded-2xl border border-white/12 bg-white/[0.06] px-3 py-2.5 text-sm text-[#fff7e8] outline-none placeholder:text-[#8d837b] focus:border-[#f4d58d]/65"
               placeholder={locale === "en" ? "What are you trying to do?" : "O que você está tentando fazer?"}
               aria-label={locale === "en" ? "Ask Lume" : "Perguntar à Lume"}
+              aria-describedby="lume-ai-processing-notice"
             />
             <button
               type="submit"
               className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-[#a7d7c5] text-[#07120e] transition hover:bg-[#c1ecdc] disabled:opacity-45"
               disabled={!input.trim() || aiPending}
               aria-label={locale === "en" ? "Send question" : "Enviar pergunta"}
+              aria-describedby="lume-ai-processing-notice"
             >
               <Send size={16} />
             </button>
