@@ -1,6 +1,27 @@
 "use client";
 
-import { diagnosticsAllowed } from "@/lib/client/privacy-consent";
+// Optional consent module failures must not make application code or its
+// error boundary unloadable. Missing/invalid module permanently denies
+// diagnostics for this page; do not retry or work around blocked resources.
+let consentCheck: (() => boolean) | undefined;
+let consentLoadStarted = false;
+
+function diagnosticsAllowed(): boolean {
+  if (typeof window === "undefined") return false;
+  if (!consentLoadStarted) {
+    consentLoadStarted = true;
+    void import("@/lib/client/privacy-consent").then((module) => {
+      if (typeof module.diagnosticsAllowed === "function") {
+        consentCheck = module.diagnosticsAllowed;
+      }
+    }).catch(() => { /* Keep diagnostics denied. */ });
+  }
+  try {
+    return consentCheck?.() === true;
+  } catch {
+    return false;
+  }
+}
 
 type SiteEventSeverity = "debug" | "info" | "warning" | "error" | "fatal";
 
@@ -270,6 +291,7 @@ export function installSiteEventTelemetry() {
     return;
   }
   window.__pduTelemetryInstalled = true;
+  diagnosticsAllowed();
 
   const captureAction = (event: Event) => {
     if (!diagnosticsAllowed()) return;

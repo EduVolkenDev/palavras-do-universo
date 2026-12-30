@@ -6,7 +6,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import ScrollToTop from "@/components/ScrollToTop";
 import LumeGuide from "@/components/LumeGuide";
 import SiteTelemetry from "@/components/SiteTelemetry";
-import PrivacyConsent from "@/components/PrivacyConsent";
+import PrivacyConsentBoundary from "@/components/PrivacyConsentBoundary";
 import { LOCALE_COOKIE_NAME, normalizeLocale } from "@/lib/i18n/config";
 import { ProductCurrencyProvider } from "@/lib/product/useProductCurrency";
 import { getRequestCountry } from "@/lib/runtime/request-context";
@@ -81,7 +81,6 @@ export default async function RootLayout({
           });
           gtag('js', new Date());
         ` }} />
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KMJK64S3" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
@@ -89,7 +88,7 @@ export default async function RootLayout({
         <I18nProvider initialLocale={initialLocale}>
           <ProductCurrencyProvider initialCurrency={initialProductCurrency}>
             <SiteTelemetry />
-            <PrivacyConsent />
+            <PrivacyConsentBoundary />
             {children}
             <LumeGuide />
             <ScrollToTop />
