@@ -7,7 +7,7 @@ function EssentialOnlyFallback() {
   const { locale } = useI18n();
   const en = locale === "en";
   return (
-    <aside role="status" data-i18n-ignore className="mx-auto max-w-4xl px-4 py-2 text-sm text-[#d8ccc0]">
+    <aside role="status" data-i18n-ignore className="w-full border-b border-[#554735] bg-[#211a28] px-4 py-2 text-center text-sm text-[#f6efe3]">
       {en
         ? "Privacy controls are temporarily unavailable. Optional diagnostics remain off."
         : "Os controles de privacidade estão temporariamente indisponíveis. Os diagnósticos opcionais permanecem desativados."}{" "}
