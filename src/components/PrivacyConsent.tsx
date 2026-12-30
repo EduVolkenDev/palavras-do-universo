@@ -19,12 +19,21 @@ export default function PrivacyConsent() {
     const googleWindow = window as Window & {
       gtag?: (...args: unknown[]) => void;
     };
+    const allowed = diagnosticsAllowed();
     googleWindow.gtag?.("consent", "update", {
-      analytics_storage: diagnosticsAllowed() ? "granted" : "denied",
+      analytics_storage: allowed ? "granted" : "denied",
       ad_storage: "denied",
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
+    // The optional loader must never start when consent is unavailable or denied.
+    if (allowed && !document.getElementById("pdu-google-tag-loader")) {
+      const loader = document.createElement("script");
+      loader.id = "pdu-google-tag-loader";
+      loader.async = true;
+      loader.src = "https://www.googletagmanager.com/gtm.js?id=GTM-KMJK64S3";
+      document.head.appendChild(loader);
+    }
   }, [saved]);
 
   function choose(allow: boolean) {
