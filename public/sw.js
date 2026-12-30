@@ -9,6 +9,12 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(self.clients.claim());
 });
 
+// Fetch handler: Chrome requires one for the site to be installable as a PWA.
+// Network-only passthrough for now; a real offline cache is a separate step.
+self.addEventListener("fetch", (event) => {
+  event.respondWith(fetch(event.request));
+});
+
 self.addEventListener("push", (event) => {
   if (!event.data) return;
 
