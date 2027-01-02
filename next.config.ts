@@ -90,6 +90,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/",
+        headers: securityHeaders,
+      },
+      {
         source: "/:path*",
         headers: securityHeaders,
       },
